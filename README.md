@@ -85,7 +85,7 @@ If you use this package, please cite the archived release:
 
 > Grace-yangnan. (2026). *Decoding Pet-Owner Voice in Pet-Care Apps: LLM-Based Multi-Dimensional Review Feature Fusion and Audited Decision Support* — Reproducible Code Package. Zenodo. https://doi.org/10.5281/zenodo.25409658
 
-The DOI above is the concept DOI: it resolves to the most recent archived version, and the Zenodo record lists the version-specific DOI of each release. Version 1.0.1 added the CC BY 4.0 licence and the corrections described above; version 1.0.2 adds the sample-code mapping and the label-only per-review extracts, corrects the description of `final_gold.csv`, and rewrites it without a byte-order mark. The code, the prompt and the aggregated results are unchanged from version 1.0.1.
+The DOI above is the concept DOI: it resolves to the most recent archived version, and the Zenodo record lists the version-specific DOI of each release. Version 1.0.1 added the CC BY 4.0 licence and the corrections described above; version 1.0.2 adds the sample-code mapping and the label-only per-review extracts, corrects the description of `final_gold.csv`, and rewrites it without a byte-order mark; version 1.0.3 adds the aggregated application-level matrix (`results/app_matrix.csv`) that the earlier versions described but did not contain. The code, the prompt and the aggregated results are unchanged.
 
 Repository: https://github.com/Grace-yangnan/pet-care-review-audit
 
