@@ -1,0 +1,167 @@
+{
+ "n_items": 400,
+ "dims": {
+  "D1": {
+   "gold_positive": 67,
+   "model_positive": 67,
+   "tp": 42,
+   "fp": 25,
+   "fn": 25,
+   "precision": 0.6269,
+   "recall": 0.6269,
+   "f1": 0.6269,
+   "presence_kappa": 0.5518,
+   "presence_agreement": 0.875,
+   "severity": {
+    "n": 42,
+    "exact": 0.8333,
+    "within1": 0.9524,
+    "mae": 0.214,
+    "bias": 0.167
+   }
+  },
+  "D2": {
+   "gold_positive": 2,
+   "model_positive": 7,
+   "tp": 1,
+   "fp": 6,
+   "fn": 1,
+   "precision": 0.1429,
+   "recall": 0.5,
+   "f1": 0.2222,
+   "presence_kappa": 0.2161,
+   "presence_agreement": 0.9825,
+   "severity": {
+    "n": 1,
+    "exact": 0.0,
+    "within1": 0.0,
+    "mae": 2.0,
+    "bias": 2.0
+   }
+  },
+  "D3": {
+   "gold_positive": 15,
+   "model_positive": 20,
+   "tp": 11,
+   "fp": 9,
+   "fn": 4,
+   "precision": 0.55,
+   "recall": 0.7333,
+   "f1": 0.6286,
+   "presence_kappa": 0.6119,
+   "presence_agreement": 0.9675,
+   "severity": {
+    "n": 11,
+    "exact": 0.6364,
+    "within1": 0.7273,
+    "mae": 0.636,
+    "bias": 0.636
+   }
+  },
+  "D4": {
+   "gold_positive": 24,
+   "model_positive": 36,
+   "tp": 22,
+   "fp": 14,
+   "fn": 2,
+   "precision": 0.6111,
+   "recall": 0.9167,
+   "f1": 0.7333,
+   "presence_kappa": 0.7126,
+   "presence_agreement": 0.96,
+   "severity": {
+    "n": 22,
+    "exact": 0.8636,
+    "within1": 1.0,
+    "mae": 0.136,
+    "bias": -0.045
+   }
+  },
+  "D5": {
+   "gold_positive": 22,
+   "model_positive": 27,
+   "tp": 17,
+   "fp": 10,
+   "fn": 5,
+   "precision": 0.6296,
+   "recall": 0.7727,
+   "f1": 0.6939,
+   "presence_kappa": 0.6741,
+   "presence_agreement": 0.9625,
+   "severity": {
+    "n": 17,
+    "exact": 0.6471,
+    "within1": 0.8824,
+    "mae": 0.471,
+    "bias": 0.353
+   }
+  },
+  "D6": {
+   "gold_positive": 19,
+   "model_positive": 18,
+   "tp": 14,
+   "fp": 4,
+   "fn": 5,
+   "precision": 0.7778,
+   "recall": 0.7368,
+   "f1": 0.7568,
+   "presence_kappa": 0.745,
+   "presence_agreement": 0.9775,
+   "severity": {
+    "n": 14,
+    "exact": 0.5,
+    "within1": 0.7143,
+    "mae": 0.929,
+    "bias": 0.929
+   }
+  },
+  "D7": {
+   "gold_positive": 2,
+   "model_positive": 8,
+   "tp": 2,
+   "fp": 6,
+   "fn": 0,
+   "precision": 0.25,
+   "recall": 1.0,
+   "f1": 0.4,
+   "presence_kappa": 0.3952,
+   "presence_agreement": 0.985,
+   "severity": {
+    "n": 2,
+    "exact": 0.0,
+    "within1": 1.0,
+    "mae": 1.0,
+    "bias": 1.0
+   }
+  },
+  "D8": {
+   "gold_positive": 101,
+   "model_positive": 176,
+   "tp": 88,
+   "fp": 88,
+   "fn": 13,
+   "precision": 0.5,
+   "recall": 0.8713,
+   "f1": 0.6354,
+   "presence_kappa": 0.4631,
+   "presence_agreement": 0.7475,
+   "severity": {
+    "n": 88,
+    "exact": 0.3523,
+    "within1": 0.9432,
+    "mae": 0.705,
+    "bias": 0.341
+   }
+  }
+ },
+ "coverage": {
+  "share_any_gold": 0.52,
+  "share_any_model": 0.6475,
+  "mean_dims_gold": 0.63,
+  "mean_dims_model": 0.897,
+  "exact_dim_count": 0.6075
+ },
+ "presence_pooled_kappa": 0.6086,
+ "presence_pooled_agreement": 0.9322,
+ "macro_f1": 0.5871
+}

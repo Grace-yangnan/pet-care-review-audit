@@ -1,0 +1,327 @@
+{
+ "dedup": {
+  "raw": 14753,
+  "kept": 14592,
+  "distinct_texts": 14550,
+  "repeat_share": 0.0138,
+  "median_reviews_per_app": 459.5,
+  "share_under_10_chars": 0.0282,
+  "share_with_version": 1.0,
+  "groups": 14391,
+  "duplicate_rows": 201
+ },
+ "evidence": {
+  "mentions": 13054,
+  "verbatim": 13018,
+  "verbatim_rate": 0.9972,
+  "abstain_share": 0.1429,
+  "share_with_dim": 0.6306,
+  "mean_dims": 0.895,
+  "mean_dims_severe": 1.617,
+  "severe_share_with_dim": 0.9389,
+  "by_dim": {
+   "D1": {
+    "mentions": 1609,
+    "verbatim_rate": 0.9975
+   },
+   "D2": {
+    "mentions": 417,
+    "verbatim_rate": 0.9976
+   },
+   "D3": {
+    "mentions": 999,
+    "verbatim_rate": 0.999
+   },
+   "D4": {
+    "mentions": 989,
+    "verbatim_rate": 0.997
+   },
+   "D5": {
+    "mentions": 1138,
+    "verbatim_rate": 0.9991
+   },
+   "D6": {
+    "mentions": 601,
+    "verbatim_rate": 0.995
+   },
+   "D7": {
+    "mentions": 235,
+    "verbatim_rate": 1.0
+   },
+   "D8": {
+    "mentions": 7066,
+    "verbatim_rate": 0.9967
+   }
+  }
+ },
+ "stability": {
+  "tau_entropy": 0.803,
+  "tau_ahp": 0.757,
+  "tau_perturb_mean": 0.949,
+  "tau_perturb_min": 0.869,
+  "tau_bootstrap_mean": 0.786,
+  "tau_bootstrap_min": 0.629
+ },
+ "release_window": {
+  "releases": 569,
+  "by_dim": {
+   "D1": {
+    "median_diff": 0.0,
+    "share_up": 0.411,
+    "wilcoxon_p": 0.6467190377422558
+   },
+   "D2": {
+    "median_diff": 0.0,
+    "share_up": 0.163,
+    "wilcoxon_p": 0.0841054746098513
+   },
+   "D3": {
+    "median_diff": 0.0,
+    "share_up": 0.241,
+    "wilcoxon_p": 0.4236335075695886
+   },
+   "D4": {
+    "median_diff": 0.0,
+    "share_up": 0.362,
+    "wilcoxon_p": 0.633926888614956
+   },
+   "D5": {
+    "median_diff": 0.0,
+    "share_up": 0.234,
+    "wilcoxon_p": 0.2845995684653987
+   },
+   "D6": {
+    "median_diff": 0.0,
+    "share_up": 0.304,
+    "wilcoxon_p": 0.720929979610833
+   },
+   "D7": {
+    "median_diff": 0.0,
+    "share_up": 0.118,
+    "wilcoxon_p": 0.9155712694531207
+   },
+   "D8": {
+    "median_diff": -0.0027,
+    "share_up": 0.473,
+    "wilcoxon_p": 0.4700184037643437
+   }
+  },
+  "by_segment": {
+   "service": {
+    "D1": {
+     "n": 110,
+     "median_diff": 0.0,
+     "share_up": 0.382,
+     "p": 0.7428795197975632
+    },
+    "D5": {
+     "n": 110,
+     "median_diff": 0.0,
+     "share_up": 0.018,
+     "p": 0.3738398566319153
+    }
+   },
+   "commerce": {
+    "D1": {
+     "n": 96,
+     "median_diff": 0.0,
+     "share_up": 0.406,
+     "p": 0.5813638878303821
+    },
+    "D5": {
+     "n": 96,
+     "median_diff": 0.0,
+     "share_up": 0.062,
+     "p": 0.5939546753269146
+    }
+   },
+   "health": {
+    "D1": {
+     "n": 66,
+     "median_diff": 0.0,
+     "share_up": 0.333,
+     "p": 0.7195595215654269
+    },
+    "D5": {
+     "n": 66,
+     "median_diff": 0.0,
+     "share_up": 0.03,
+     "p": 0.5001842570707944
+    }
+   },
+   "device": {
+    "D1": {
+     "n": 218,
+     "median_diff": 0.0,
+     "share_up": 0.495,
+     "p": 0.3516487065841354
+    },
+    "D5": {
+     "n": 218,
+     "median_diff": 0.0014,
+     "share_up": 0.5,
+     "p": 0.4419382023900451
+    }
+   },
+   "community": {
+    "D1": {
+     "n": 79,
+     "median_diff": 0.0,
+     "share_up": 0.291,
+     "p": 0.5623676571786174
+    },
+    "D5": {
+     "n": 79,
+     "median_diff": 0.0,
+     "share_up": 0.177,
+     "p": 0.5493512521947905
+    }
+   }
+  }
+ },
+ "escalation": {
+  "cells_total": 276,
+  "cells_min5": 197,
+  "cells_sev80": 1,
+  "cells_sev80_by_dim": {
+   "D4": 1
+  },
+  "d2_cells": 0,
+  "d6_cells": 0,
+  "high_severity": {
+   "D1": {
+    "mentions": 43,
+    "share_of_reviews": 0.0029
+   },
+   "D2": {
+    "mentions": 82,
+    "share_of_reviews": 0.0056
+   },
+   "D3": {
+    "mentions": 275,
+    "share_of_reviews": 0.0188
+   },
+   "D4": {
+    "mentions": 559,
+    "share_of_reviews": 0.0383
+   },
+   "D5": {
+    "mentions": 150,
+    "share_of_reviews": 0.0103
+   },
+   "D6": {
+    "mentions": 232,
+    "share_of_reviews": 0.0159
+   },
+   "D7": {
+    "mentions": 58,
+    "share_of_reviews": 0.004
+   },
+   "D8": {
+    "mentions": 52,
+    "share_of_reviews": 0.0036
+   }
+  },
+  "cells_with_high": 164,
+  "cells_with_high_ge3": 95,
+  "top_cells": [
+   {
+    "app_id": "6478137108",
+    "segment": "service",
+    "dim": "D4",
+    "n": 9,
+    "share": 0.1184,
+    "severity": 0.8
+   },
+   {
+    "app_id": "1487995925",
+    "segment": "community",
+    "dim": "D6",
+    "n": 8,
+    "share": 0.1176,
+    "severity": 0.775
+   },
+   {
+    "app_id": "1355468978",
+    "segment": "health",
+    "dim": "D4",
+    "n": 10,
+    "share": 0.1205,
+    "severity": 0.76
+   },
+   {
+    "app_id": "547320928",
+    "segment": "service",
+    "dim": "D2",
+    "n": 5,
+    "share": 0.01,
+    "severity": 0.76
+   },
+   {
+    "app_id": "1594794194",
+    "segment": "health",
+    "dim": "D4",
+    "n": 117,
+    "share": 0.234,
+    "severity": 0.754
+   },
+   {
+    "app_id": "1034234044",
+    "segment": "service",
+    "dim": "D4",
+    "n": 13,
+    "share": 0.3514,
+    "severity": 0.754
+   },
+   {
+    "app_id": "1232470530",
+    "segment": "health",
+    "dim": "D6",
+    "n": 13,
+    "share": 0.2708,
+    "severity": 0.754
+   },
+   {
+    "app_id": "1569949561",
+    "segment": "health",
+    "dim": "D4",
+    "n": 20,
+    "share": 0.087,
+    "severity": 0.75
+   },
+   {
+    "app_id": "1437699295",
+    "segment": "service",
+    "dim": "D4",
+    "n": 75,
+    "share": 0.15,
+    "severity": 0.749
+   },
+   {
+    "app_id": "1355468978",
+    "segment": "health",
+    "dim": "D6",
+    "n": 31,
+    "share": 0.3735,
+    "severity": 0.742
+   },
+   {
+    "app_id": "1453147246",
+    "segment": "service",
+    "dim": "D4",
+    "n": 83,
+    "share": 0.168,
+    "severity": 0.728
+   },
+   {
+    "app_id": "1478066726",
+    "segment": "community",
+    "dim": "D6",
+    "n": 25,
+    "share": 0.1689,
+    "severity": 0.728
+   }
+  ],
+  "median_cell_share": 0.113
+ }
+}
