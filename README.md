@@ -20,7 +20,7 @@ The package documents an auditable extraction protocol: eight review dimensions,
 | `results/gold_sample_meta.csv` | The mapping from the sample codes to the store review identifier and the store metadata: `review_id`, `app_id`, `app_name`, `rating`, `storefront`, `segment`, `date`, `version`, duplicate `group`, `band`, `stratum`; no text |
 | `results/extracted_labels.csv` | Per-review labels of the rating-conditioned extraction for all 14,592 reviews: presence and severity for `D1`–`D8`, abstention, `len` (review length in characters), with `review_id`, `app_id`, `storefront`, `rating`, `version` and `date`. The evidence spans are removed |
 | `results/extracted_labels_blind.csv` | The same labels for the rating-blind re-extraction over the same 14,592 reviews |
-| `results/figures/` | Figures 1 and 2 at 300 dpi |
+| `results/figures/` | Figures 1–3 at 300 dpi |
 
 ## What is not included, and why
 
@@ -65,6 +65,7 @@ The scripts use paths relative to the repository root and write into `data_pet/`
    - `python code/analyze.py` — entropy and AHP weights, TOPSIS ranking, backtest, storefront comparison.
    - `python code/aggregate_versions.py` — release-level aggregation.
    - `python code/make_figures.py` — Figures 1 and 2.
+   - `python code/make_fig3.py` — Figure 3 (segment signature, from `results.json`).
 
 ## Correspondence between files and the manuscript
 
@@ -85,7 +86,7 @@ If you use this package, please cite the archived release:
 
 > Yang, N. (2026). *Decoding Pet-Owner Voice in Pet-Care Apps: LLM-Based Multi-Dimensional Review Feature Fusion and Audited Decision Support* — Reproducible Code Package. Zenodo. https://doi.org/10.5281/zenodo.25409658
 
-The DOI above is the concept DOI: it resolves to the most recent archived version, and the Zenodo record lists the version-specific DOI of each release. Version 1.0.1 added the CC BY 4.0 licence and the corrections described above; version 1.0.2 adds the sample-code mapping and the label-only per-review extracts, corrects the description of `final_gold.csv`, and rewrites it without a byte-order mark; version 1.0.3 adds the aggregated application-level matrix (`results/app_matrix.csv`) that the earlier versions described but did not contain; version 1.0.4 adds the review length `len` to the label files, so that the length-controlled association model of the manuscript can be recomputed, and updates the attribution to the author's name. The code and the prompt are unchanged.
+The DOI above is the concept DOI: it resolves to the most recent archived version, and the Zenodo record lists the version-specific DOI of each release. Version 1.0.1 added the CC BY 4.0 licence and the corrections described above; version 1.0.2 adds the sample-code mapping and the label-only per-review extracts, corrects the description of `final_gold.csv`, and rewrites it without a byte-order mark; version 1.0.3 adds the aggregated application-level matrix (`results/app_matrix.csv`) that the earlier versions described but did not contain; version 1.0.4 adds the review length `len` to the label files, so that the length-controlled association model of the manuscript can be recomputed, and updates the attribution to the author's name; version 1.0.5 adds Figure 3 (the segment signature) to `results/figures/` together with the script that generates it (`code/make_fig3.py`), so that the figure set of the manuscript is complete. The derived results and the prompt are unchanged.
 
 Repository: https://github.com/Grace-yangnan/pet-care-review-audit
 
