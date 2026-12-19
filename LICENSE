@@ -1,6 +1,6 @@
 Attribution 4.0 International (CC BY 4.0)
 
-Copyright (c) 2026 Grace-yangnan
+Copyright (c) 2026 Nan Yang
 
 This work — the code and the derived results distributed in this
 repository — is made available under the Creative Commons Attribution 4.0
@@ -14,9 +14,9 @@ Legal code:       https://creativecommons.org/licenses/by/4.0/legalcode
 Full legal code:  reproduced below.
 
 Suggested attribution:
-  Grace-yangnan (2026). Decoding Pet-Owner Voice in Pet-Care Apps:
+  Yang, N. (2026). Decoding Pet-Owner Voice in Pet-Care Apps:
   LLM-Based Multi-Dimensional Review Feature Fusion and Audited Decision
-  Support — Reproducible Code Package (v1.0.0). Zenodo.
+  Support — Reproducible Code Package. Zenodo.
   https://doi.org/10.5281/zenodo.25409658
 
 Note on third-party material: the review texts analysed in the associated
