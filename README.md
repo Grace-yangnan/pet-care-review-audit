@@ -1,0 +1,74 @@
+# Audited Extraction of Pet-Care App Reviews
+
+Code, prompt and derived results for the manuscript *Decoding Pet-Owner Voice in Pet-Care Apps: LLM-Based Multi-Dimensional Review Feature Fusion and Audited Decision Support*.
+
+The package documents an auditable extraction protocol: eight review dimensions, a severity band, a verbatim evidence span for every mention, a programmatic evidence audit, a two-annotator gold standard with adjudication, and the fusion/ranking layer that turns the signals into a decision-support index.
+
+## What is included
+
+| Path | Content |
+|---|---|
+| `code/` | Collection, preprocessing, extraction, audit, annotation, scoring, weighting, ranking and figure scripts |
+| `prompt/system_prompt.txt` | The exact system prompt used for extraction (model string: `deepseek-chat`, temperature 0) |
+| `results/results.json` | Aggregated corpus statistics, dimension prevalence, logistic associations, weights, AHP judgements and TOPSIS outputs |
+| `results/corpus_stats.json`, `results/validation.json` | Corpus profile and the programmatic audit (parse rate, verbatim spans, coverage, deduplication, stability, release window, escalation) |
+| `results/agreement.json` | Inter-annotator agreement on the 400-review gold sample: presence κ, per-dimension κ, abstention κ, severity-band agreement and the disagreement count |
+| `results/extraction_scores.json` | Rating-conditioned extraction scored against the adjudicated gold standard (pooled κ, macro F1, per-dimension precision/recall/F1, severity agreement) |
+| `results/extraction_scores_blind.json` | The same scoring for the rating-blind extraction |
+| `results/final_gold.csv` | The adjudicated gold standard at the cell level (`item_id`, `dim`, `present`, `band`, `source`); review identifiers only, no text |
+| `results/figures/` | Figures 1 and 2 at 300 dpi |
+
+## What is not included, and why
+
+- **Review texts** (14,592 records). They remain subject to the App Store terms of use and are not redistributed. The scripts read a local `data_pet/reviews_clean.jsonl` with fields `app_id, storefront, review_id, date, rating, version, title, text, votes, group, segment, app_name`.
+- **Raw store responses** (`data_pet/raw/`).
+- **Annotation workbooks** (`annotator_A.xlsx`, `annotator_B.xlsx`, `adjudication.xlsx`) and the model-output dumps that quote review text. The aggregated agreement statistics derived from them are released instead.
+- **Credentials**. The extractor reads `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL` and `DEEPSEEK_MODEL` from `.env` or the environment; no key is shipped.
+
+Because the corpus is not redistributed, the pipeline is reproducible on a corpus collected with the released scripts, not byte-identical from this package alone. The gold standard supports re-scoring of any extraction on the same 400 texts once their identifiers are matched.
+
+## Environment
+
+Python 3.12 with `pandas`, `numpy`, `openpyxl`, `matplotlib`, `python-docx` and `requests` (the last only for the extractor). The scripts use paths relative to the repository root and write into `data_pet/`, `gold/` and `figures/`.
+
+## Pipeline
+
+1. **Applications and reviews**
+   - `python code/discover_apps.py` — build the screened panel of pet-care applications.
+   - `python code/fetch_reviews.py` — download the most recent reviews per application and storefront.
+2. **Preprocessing**
+   - `python code/prep_corpus.py` — normalise, drop duplicates and assign duplicate groups, segment and script.
+3. **Extraction**
+   - `python code/extract_llm.py` — rating-conditioned extraction (the main estimates).
+   - `python code/extract_blind_full.py` — rating-blind re-extraction used as the sensitivity run.
+4. **Programmatic audit**
+   - `python code/validate.py` — parse rate, verbatim span share, coverage, abstention, stability, release-window and escalation audit.
+5. **Human gold standard**
+   - `python code/make_gold_sample.py` — draw the stratified 400-review sample and the blinded annotation workbooks.
+   - `python code/check_annotation.py` — structural checks on the returned workbooks.
+   - `python code/compute_agreement.py` — inter-annotator agreement and the adjudication sheet (175 presence and 61 severity disagreements).
+   - `python code/finalize_gold.py` — merge both codings with the adjudicated cells into `final_gold.csv`; `--check` reports adjudication progress and flags inconsistent cells.
+6. **Scoring**
+   - `python code/score_extraction.py` — rating-conditioned extraction against the gold standard.
+   - `python code/score_blind.py` — rating-blind extraction against the same standard.
+7. **Fusion, ranking and figures**
+   - `python code/analyze.py` — entropy and AHP weights, TOPSIS ranking, backtest, storefront comparison.
+   - `python code/aggregate_versions.py` — release-level aggregation.
+   - `python code/make_figures.py` — Figures 1 and 2.
+
+## Correspondence between files and the manuscript
+
+- Table 5 and the coverage figures in Section 4.2 come from `validation.json`.
+- Section 3.6 and the severity-band discussion come from `agreement.json`.
+- Sections 4.2 and 5.6 come from `extraction_scores.json` (rating-conditioned) and `extraction_scores_blind.json` (rating-blind).
+- Tables 6–9, the weights, the ranking and the backtest come from `results.json`.
+
+Key released quantities: gold standard with 252 positive cells and bands 56/32/121/43; presence κ 0.647 between coders; pooled κ 0.613 (rating-conditioned) and 0.609 (rating-blind) against the adjudicated standard; macro F1 0.584 and 0.587.
+
+## Ethics and licensing
+
+The study analyses publicly displayed reviews; no user identifiers are retained and no human subjects were recruited. Review texts are not redistributed. Code is released for verification and reuse; the licence is to be chosen by the authors, and a DOI will be minted on archiving (Zenodo).
+
+## Citation and contact
+
+Citation and the archived DOI will be added here on acceptance. Questions about the pipeline can be addressed to the corresponding author.
