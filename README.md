@@ -11,6 +11,7 @@ The package documents an auditable extraction protocol: eight review dimensions,
 | `code/` | Collection, preprocessing, extraction, audit, annotation, scoring, weighting, ranking and figure scripts |
 | `prompt/system_prompt.txt` | The exact system prompt used for extraction (model string: `deepseek-chat`, temperature 0) |
 | `results/results.json` | Aggregated corpus statistics, dimension prevalence, logistic associations, weights, AHP judgements and TOPSIS outputs |
+| `results/app_matrix.csv` | The aggregated app-level matrix: one row per application (46), with `app_id`, `app_name`, `segment`, `n`, `rating`, `volume`, `releases`, the eight dimension prevalences `D1`–`D8`, the rating `trend` and the TOPSIS `topsis_closeness` |
 | `results/corpus_stats.json`, `results/validation.json` | Corpus profile and the programmatic audit (parse rate, verbatim spans, coverage, deduplication, stability, release window, escalation) |
 | `results/agreement.json` | Inter-annotator agreement on the 400-review gold sample: presence κ, per-dimension κ, abstention κ, severity-band agreement and the disagreement count |
 | `results/extraction_scores.json` | Rating-conditioned extraction scored against the adjudicated gold standard (pooled κ, macro F1, per-dimension precision/recall/F1, severity agreement) |
@@ -29,7 +30,13 @@ Because the corpus is not redistributed, the pipeline is reproducible on a corpu
 
 ## Environment
 
-Python 3.12 with `pandas`, `numpy`, `openpyxl`, `matplotlib`, `python-docx` and `requests` (the last only for the extractor). The scripts use paths relative to the repository root and write into `data_pet/`, `gold/` and `figures/`.
+Python 3.10 or newer. The scripts import eight third-party packages — `pandas`, `numpy`, `scipy`, `statsmodels`, `openpyxl`, `matplotlib`, `python-docx` (imported as `docx`) and `requests` (the last only for the extractor); no machine-learning framework is required. A minimal installation is:
+
+```
+pip install pandas numpy scipy statsmodels openpyxl matplotlib python-docx requests
+```
+
+The scripts use paths relative to the repository root and write into `data_pet/`, `gold/` and `figures/`.
 
 ## Pipeline
 
@@ -61,14 +68,22 @@ Python 3.12 with `pandas`, `numpy`, `openpyxl`, `matplotlib`, `python-docx` and 
 - Table 5 and the coverage figures in Section 4.2 come from `validation.json`.
 - Section 3.6 and the severity-band discussion come from `agreement.json`.
 - Sections 4.2 and 5.6 come from `extraction_scores.json` (rating-conditioned) and `extraction_scores_blind.json` (rating-blind).
-- Tables 6–9, the weights, the ranking and the backtest come from `results.json`.
+- Tables 6–9, the weights, the ranking and the backtest come from `results.json`; the app-level matrix underlying those tables is released as `results/app_matrix.csv`.
 
 Key released quantities: gold standard with 252 positive cells and bands 56/32/121/43; presence κ 0.647 between coders; pooled κ 0.613 (rating-conditioned) and 0.609 (rating-blind) against the adjudicated standard; macro F1 0.584 and 0.587.
 
 ## Ethics and licensing
 
-The study analyses publicly displayed reviews; no user identifiers are retained and no human subjects were recruited. Review texts are not redistributed. Code is released for verification and reuse; the licence is to be chosen by the authors, and a DOI will be minted on archiving (Zenodo).
+The study analyses publicly displayed reviews; no user identifiers are retained and no human subjects were recruited. Review texts are not redistributed. The code and the derived results are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, see `LICENSE`): reuse and adaptation are permitted, including commercially, with attribution.
 
 ## Citation and contact
 
-Citation and the archived DOI will be added here on acceptance. Questions about the pipeline can be addressed to the corresponding author.
+If you use this package, please cite the archived release:
+
+> Grace-yangnan. (2026). *Decoding Pet-Owner Voice in Pet-Care Apps: LLM-Based Multi-Dimensional Review Feature Fusion and Audited Decision Support* — Reproducible Code Package. Zenodo. https://doi.org/10.5281/zenodo.25409658
+
+The DOI above is the concept DOI: it resolves to the most recent archived version, and the Zenodo record lists the version-specific DOI of each release. Version 1.0.1 adds the CC BY 4.0 licence, aligns this README with the data-availability statement of the manuscript, and corrects the dependency list under "Environment"; the code, the prompt and the released results are otherwise unchanged from version 1.0.0.
+
+Repository: https://github.com/Grace-yangnan/pet-care-review-audit
+
+Questions about the pipeline can be addressed to the corresponding author.
