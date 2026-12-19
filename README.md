@@ -16,17 +16,20 @@ The package documents an auditable extraction protocol: eight review dimensions,
 | `results/agreement.json` | Inter-annotator agreement on the 400-review gold sample: presence κ, per-dimension κ, abstention κ, severity-band agreement and the disagreement count |
 | `results/extraction_scores.json` | Rating-conditioned extraction scored against the adjudicated gold standard (pooled κ, macro F1, per-dimension precision/recall/F1, severity agreement) |
 | `results/extraction_scores_blind.json` | The same scoring for the rating-blind extraction |
-| `results/final_gold.csv` | The adjudicated gold standard at the cell level (`item_id`, `dim`, `present`, `band`, `source`); review identifiers only, no text |
+| `results/final_gold.csv` | The adjudicated gold standard at the cell level (`item_id`, `dim`, `present`, `band`, `source`). `item_id` is the sample code `G001`–`G400`, not a review identifier; the mapping is in `results/gold_sample_meta.csv`. No text |
+| `results/gold_sample_meta.csv` | The mapping from the sample codes to the store review identifier and the store metadata: `review_id`, `app_id`, `app_name`, `rating`, `storefront`, `segment`, `date`, `version`, duplicate `group`, `band`, `stratum`; no text |
+| `results/extracted_labels.csv` | Per-review labels of the rating-conditioned extraction for all 14,592 reviews: presence and severity for `D1`–`D8`, abstention, with `review_id`, `app_id`, `storefront`, `rating`, `version` and `date`. The evidence spans are removed |
+| `results/extracted_labels_blind.csv` | The same labels for the rating-blind re-extraction over the same 14,592 reviews |
 | `results/figures/` | Figures 1 and 2 at 300 dpi |
 
 ## What is not included, and why
 
 - **Review texts** (14,592 records). They remain subject to the App Store terms of use and are not redistributed. The scripts read a local `data_pet/reviews_clean.jsonl` with fields `app_id, storefront, review_id, date, rating, version, title, text, votes, group, segment, app_name`.
 - **Raw store responses** (`data_pet/raw/`).
-- **Annotation workbooks** (`annotator_A.xlsx`, `annotator_B.xlsx`, `adjudication.xlsx`) and the model-output dumps that quote review text. The aggregated agreement statistics derived from them are released instead.
+- **Annotation workbooks** (`annotator_A.xlsx`, `annotator_B.xlsx`, `adjudication.xlsx`) and the model-output dumps that quote review text. The label-only extracts (`results/extracted_labels*.csv`), the adjudicated cell-level standard and the derived agreement statistics are released in their place.
 - **Credentials**. The extractor reads `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL` and `DEEPSEEK_MODEL` from `.env` or the environment; no key is shipped.
 
-Because the corpus is not redistributed, the pipeline is reproducible on a corpus collected with the released scripts, not byte-identical from this package alone. The gold standard supports re-scoring of any extraction on the same 400 texts once their identifiers are matched.
+Because the corpus is not redistributed, the pipeline is reproducible on a corpus collected with the released scripts, not byte-identically from this package; the released labels and standard reproduce the coverage figures of the manuscript (63.1% and 58.5% of reviews with at least one dimension) and support re-scoring of any extraction on the same 400 texts once their identifiers are matched.
 
 ## Environment
 
@@ -82,7 +85,7 @@ If you use this package, please cite the archived release:
 
 > Grace-yangnan. (2026). *Decoding Pet-Owner Voice in Pet-Care Apps: LLM-Based Multi-Dimensional Review Feature Fusion and Audited Decision Support* — Reproducible Code Package. Zenodo. https://doi.org/10.5281/zenodo.25409658
 
-The DOI above is the concept DOI: it resolves to the most recent archived version, and the Zenodo record lists the version-specific DOI of each release. Version 1.0.1 adds the CC BY 4.0 licence, aligns this README with the data-availability statement of the manuscript, and corrects the dependency list under "Environment"; the code, the prompt and the released results are otherwise unchanged from version 1.0.0.
+The DOI above is the concept DOI: it resolves to the most recent archived version, and the Zenodo record lists the version-specific DOI of each release. Version 1.0.1 added the CC BY 4.0 licence and the corrections described above; version 1.0.2 adds the sample-code mapping and the label-only per-review extracts, corrects the description of `final_gold.csv`, and rewrites it without a byte-order mark. The code, the prompt and the aggregated results are unchanged from version 1.0.1.
 
 Repository: https://github.com/Grace-yangnan/pet-care-review-audit
 
